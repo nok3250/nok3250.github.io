@@ -3,885 +3,356 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flatty — аренда квартир в Беларуси и Польше</title>
-    <meta name="description" content="Flatty — агрегатор объявлений об аренде квартир. Тысячи актуальных предложений в Беларуси и Польше в одном приложении.">
+    <title>Flatty — квартиры без агентов в Беларуси и Польше</title>
+    <meta name="description" content="Flatty собирает объявления о квартирах с крупных сайтов в одну ленту: аренда и продажа в Беларуси, аренда в Польше. Уведомления, фильтры, поиск по карте.">
+    <meta name="theme-color" content="#120a24">
+    <link rel="canonical" href="https://nok3250.github.io/">
+    <link rel="icon" type="image/png" href="icon.png">
+    <link rel="apple-touch-icon" href="icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://nok3250.github.io/">
+    <meta property="og:title" content="Flatty — квартиры без агентов">
+    <meta property="og:description" content="Все площадки в одной ленте. Беларусь и Польша.">
+    <meta property="og:image" content="https://nok3250.github.io/img/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
         :root {
-            --blue-dark:  #1E3A8A;
-            --blue:       #2563EB;
-            --blue-light: #3B82F6;
-            --accent:     #F59E0B;
-            --accent-dark:#D97706;
-            --text:       #0F172A;
-            --text-muted: #64748B;
-            --surface:    #F1F5F9;
-            --white:      #FFFFFF;
-            --radius:     16px;
+            --bg: #120a24;
+            --bg-alt: #190e31;
+            --card: rgba(255,255,255,0.05);
+            --line: rgba(255,255,255,0.10);
+            --text: #ffffff;
+            --muted: #b9b0d0;
+            --cyan: #22d3ee;
+            --violet: #8b5cf6;
+            --pink: #a4467f;
         }
 
-        html { scroll-behavior: smooth; }
+        html { scroll-behavior: smooth; scroll-padding-top: 76px; }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
             color: var(--text);
-            background: var(--white);
+            background: var(--bg);
+            line-height: 1.6;
             overflow-x: hidden;
         }
 
-        /* ── NAV ── */
+        a { color: inherit; }
+        a:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+        img { display: block; max-width: 100%; height: auto; }
+        .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+        /* nav */
         nav {
-            position: fixed;
-            top: 0; left: 0; right: 0;
-            z-index: 100;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 16px 40px;
-            background: rgba(255,255,255,0.85);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border-bottom: 1px solid rgba(0,0,0,0.06);
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(18,10,36,0.82);
+            backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--line);
         }
+        nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+        .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; }
+        .logo img { width: 34px; height: 34px; border-radius: 9px; }
+        .links { display: flex; align-items: center; gap: 28px; list-style: none; font-size: 14px; font-weight: 600; }
+        .links a { text-decoration: none; color: var(--muted); }
+        .links a:hover { color: var(--text); }
+        .links a.cta { background: var(--cyan); color: #0b0618; padding: 9px 20px; border-radius: 50px; font-weight: 700; }
 
-        .nav-logo {
-            font-size: 22px;
-            font-weight: 800;
-            color: var(--blue);
-            letter-spacing: -0.5px;
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 32px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            font-size: 15px;
-            font-weight: 500;
-            color: var(--text-muted);
-            transition: color 0.2s;
-        }
-
-        .nav-links a:hover { color: var(--blue); }
-
-        .nav-cta {
-            background: var(--blue);
-            color: var(--white) !important;
-            padding: 10px 22px;
-            border-radius: 50px;
-            font-weight: 600 !important;
-            transition: background 0.2s !important;
-        }
-
-        .nav-cta:hover { background: var(--blue-dark) !important; color: var(--white) !important; }
-
-        /* ── HERO ── */
+        /* hero */
         .hero {
-            min-height: 100vh;
-            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 50%, #1D4ED8 100%);
-            display: flex;
-            align-items: center;
-            padding: 120px 40px 80px;
-            gap: 60px;
-            position: relative;
-            overflow: hidden;
+            background:
+                radial-gradient(900px 600px at 80% 100%, rgba(164,70,127,0.55), transparent 70%),
+                radial-gradient(700px 500px at 0% 0%, rgba(139,92,246,0.25), transparent 70%);
+        }
+        .hero .wrap { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 80px; }
+        h1 { font-size: clamp(38px, 6vw, 68px); font-weight: 900; line-height: 1.08; letter-spacing: -1.5px; }
+        h1 span { display: block; color: var(--cyan); font-size: 0.55em; letter-spacing: -0.5px; margin-top: 14px; line-height: 1.25; }
+        .lead { color: var(--muted); font-size: 17px; margin: 24px 0 32px; max-width: 520px; }
+
+        .stores { display: flex; flex-wrap: wrap; gap: 14px; }
+        .store {
+            display: inline-flex; align-items: center; gap: 12px;
+            background: #fff; color: #120a24; text-decoration: none;
+            padding: 11px 22px; border-radius: 14px; font-weight: 700; font-size: 16px; line-height: 1.2;
+            transition: transform 0.2s;
+        }
+        .store:hover { transform: translateY(-2px); }
+        .store svg { width: 26px; height: 26px; flex-shrink: 0; }
+        .store small { display: block; font-size: 11px; font-weight: 500; color: #6b6486; }
+
+        .shot { width: 100%; max-width: 320px; margin: 0 auto; filter: drop-shadow(0 30px 50px rgba(0,0,0,0.55)); }
+
+        /* cities */
+        .cities { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg-alt); }
+        .cities .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding-top: 32px; padding-bottom: 32px; }
+        .cities h2 { font-size: 16px; font-weight: 800; margin-bottom: 4px; }
+        .cities h2 em { font-style: normal; color: var(--cyan); }
+        .cities p { color: var(--muted); font-size: 14px; }
+
+        /* features */
+        .feature .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+        .feature:nth-of-type(even) { background: var(--bg-alt); }
+        .feature:nth-of-type(even) .shot { order: -1; }
+        .feature h2 { font-size: clamp(28px, 4vw, 44px); font-weight: 900; line-height: 1.15; letter-spacing: -1px; }
+        .feature .sub { color: var(--cyan); font-size: 19px; font-weight: 700; margin: 8px 0 18px; }
+        .feature p.text { color: var(--muted); font-size: 16px; }
+        .feature ul { list-style: none; margin-top: 18px; display: grid; gap: 10px; font-size: 15px; }
+        .feature li { position: relative; padding-left: 26px; }
+        .feature li::before { content: '✓'; position: absolute; left: 0; color: var(--cyan); font-weight: 800; }
+        .tag {
+            display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.5px;
+            border: 1px solid rgba(34,211,238,0.45); color: var(--cyan);
+            padding: 3px 12px; border-radius: 50px; margin-bottom: 16px;
+        }
+        .shot.flat-card { max-width: 360px; }
+
+        /* plans */
+        .plans-section { padding: 88px 0; }
+        .title { text-align: center; font-size: clamp(28px, 4vw, 44px); font-weight: 900; letter-spacing: -1px; line-height: 1.15; }
+        .title-sub { text-align: center; color: var(--muted); margin: 12px auto 44px; max-width: 520px; }
+        .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 880px; margin: 0 auto; }
+        .plan { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 32px; }
+        .plan.premium { border-color: var(--cyan); background: linear-gradient(180deg, rgba(34,211,238,0.10), var(--card)); }
+        .plan h3 { font-size: 22px; font-weight: 800; margin-bottom: 18px; }
+        .plan ul { list-style: none; display: grid; gap: 12px; font-size: 15px; }
+        .plan li { position: relative; padding-left: 26px; }
+        .plan li::before { content: '✓'; position: absolute; left: 0; color: var(--cyan); font-weight: 800; }
+        .note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 20px; }
+
+        /* download */
+        .download { text-align: center; padding: 96px 0; background: linear-gradient(180deg, var(--bg-alt), #4a1f5c); }
+        .download p { color: var(--muted); margin: 12px 0 32px; }
+        .download .stores { justify-content: center; }
+
+        footer { padding: 40px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+        footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; }
+        footer ul { display: flex; flex-wrap: wrap; gap: 12px 24px; list-style: none; }
+        footer a { text-decoration: none; }
+        footer a:hover { color: var(--text); }
+
+        @media (max-width: 860px) {
+            .links li:not(:last-child) { display: none; }
+            .hero .wrap, .feature .wrap { grid-template-columns: 1fr; gap: 40px; }
+            .hero .wrap { padding-top: 48px; text-align: center; }
+            .hero .stores { justify-content: center; }
+            .lead { margin-left: auto; margin-right: auto; }
+            .feature .wrap { padding-top: 56px; padding-bottom: 56px; }
+            .feature:nth-of-type(even) .shot { order: 0; }
+            .shot { max-width: 270px; }
+            .shot.flat-card { max-width: 320px; }
+            .plans, .cities .wrap { grid-template-columns: 1fr; }
         }
 
-        .hero::before {
-            content: '';
-            position: absolute;
-            width: 600px; height: 600px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(59,130,246,0.3) 0%, transparent 70%);
-            top: -100px; right: -100px;
-            pointer-events: none;
-        }
-
-        .hero::after {
-            content: '';
-            position: absolute;
-            width: 400px; height: 400px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(245,158,11,0.15) 0%, transparent 70%);
-            bottom: -50px; left: 10%;
-            pointer-events: none;
-        }
-
-        .hero-text {
-            flex: 1;
-            max-width: 560px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: rgba(245,158,11,0.15);
-            border: 1px solid rgba(245,158,11,0.4);
-            color: var(--accent);
-            font-size: 13px;
-            font-weight: 600;
-            padding: 6px 14px;
-            border-radius: 50px;
-            margin-bottom: 24px;
-            letter-spacing: 0.3px;
-        }
-
-        .hero-badge svg { width: 14px; height: 14px; flex-shrink: 0; }
-
-        .hero h1 {
-            font-size: clamp(40px, 5vw, 64px);
-            font-weight: 900;
-            line-height: 1.1;
-            color: var(--white);
-            letter-spacing: -1.5px;
-            margin-bottom: 20px;
-        }
-
-        .hero h1 span { color: var(--accent); }
-
-        .hero p {
-            font-size: 18px;
-            line-height: 1.7;
-            color: rgba(255,255,255,0.7);
-            margin-bottom: 40px;
-        }
-
-        .store-buttons {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 14px;
-        }
-
-        .store-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-            background: var(--white);
-            color: var(--text);
-            text-decoration: none;
-            padding: 12px 22px;
-            border-radius: 14px;
-            font-weight: 600;
-            font-size: 15px;
-            transition: transform 0.2s, box-shadow 0.2s;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
-        }
-
-        .store-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
-        }
-
-        .store-btn svg { width: 28px; height: 28px; flex-shrink: 0; }
-
-        .store-btn-sub {
-            display: flex;
-            flex-direction: column;
-            line-height: 1.2;
-        }
-
-        .store-btn-sub small {
-            font-size: 11px;
-            font-weight: 400;
-            color: var(--text-muted);
-        }
-
-        /* Phone mockup */
-        .hero-visual {
-            flex-shrink: 0;
-            position: relative;
-            z-index: 1;
-        }
-
-        .phone {
-            width: 260px;
-            height: 520px;
-            background: #0F172A;
-            border-radius: 44px;
-            padding: 12px;
-            box-shadow: 0 40px 100px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
-            position: relative;
-        }
-
-        .phone-screen {
-            width: 100%;
-            height: 100%;
-            background: #F8FAFC;
-            border-radius: 34px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .phone-statusbar {
-            height: 36px;
-            background: var(--blue);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 16px;
-            flex-shrink: 0;
-        }
-
-        .phone-statusbar span { color: rgba(255,255,255,0.8); font-size: 10px; font-weight: 600; }
-
-        .phone-header {
-            background: var(--blue);
-            padding: 10px 14px 14px;
-            flex-shrink: 0;
-        }
-
-        .phone-search {
-            background: rgba(255,255,255,0.15);
-            border-radius: 10px;
-            padding: 8px 12px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .phone-search-icon { color: rgba(255,255,255,0.6); font-size: 12px; }
-        .phone-search-text { color: rgba(255,255,255,0.6); font-size: 11px; }
-
-        .phone-cards { padding: 10px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
-
-        .phone-card {
-            background: var(--white);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-            display: flex;
-            height: 72px;
-            flex-shrink: 0;
-        }
-
-        .phone-card-img {
-            width: 72px;
-            flex-shrink: 0;
-        }
-
-        .phone-card-img.c1 { background: linear-gradient(135deg, #93C5FD, #3B82F6); }
-        .phone-card-img.c2 { background: linear-gradient(135deg, #6EE7B7, #10B981); }
-        .phone-card-img.c3 { background: linear-gradient(135deg, #FCA5A5, #EF4444); }
-        .phone-card-img.c4 { background: linear-gradient(135deg, #FDE68A, #F59E0B); }
-
-        .phone-card-body { padding: 8px 10px; flex: 1; }
-        .phone-card-price { font-size: 11px; font-weight: 700; color: var(--blue); }
-        .phone-card-title { font-size: 10px; color: var(--text); margin: 2px 0; line-height: 1.3; }
-        .phone-card-sub { font-size: 9px; color: var(--text-muted); }
-
-        .phone-tabbar {
-            height: 52px;
-            background: var(--white);
-            border-top: 1px solid #E2E8F0;
-            display: flex;
-            align-items: center;
-            justify-content: space-around;
-            flex-shrink: 0;
-        }
-
-        .phone-tab { display: flex; flex-direction: column; align-items: center; gap: 3px; }
-        .phone-tab-dot { width: 22px; height: 22px; border-radius: 6px; }
-        .phone-tab-dot.active { background: var(--blue); }
-        .phone-tab-dot.inactive { background: #E2E8F0; }
-        .phone-tab-label { font-size: 8px; color: var(--text-muted); }
-        .phone-tab.active-tab .phone-tab-label { color: var(--blue); }
-
-        /* ── SECTIONS COMMON ── */
-        section { padding: 100px 40px; }
-
-        .section-label {
-            display: inline-block;
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--blue);
-            margin-bottom: 12px;
-        }
-
-        .section-title {
-            font-size: clamp(28px, 3.5vw, 44px);
-            font-weight: 800;
-            letter-spacing: -1px;
-            line-height: 1.15;
-            margin-bottom: 16px;
-        }
-
-        .section-sub {
-            font-size: 17px;
-            color: var(--text-muted);
-            line-height: 1.7;
-            max-width: 520px;
-        }
-
-        /* ── FEATURES ── */
-        .features { background: var(--white); }
-
-        .features-header { text-align: center; margin-bottom: 64px; }
-        .features-header .section-sub { margin: 0 auto; }
-
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .feature-card {
-            background: var(--surface);
-            border-radius: var(--radius);
-            padding: 32px;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.08);
-        }
-
-        .feature-icon {
-            width: 52px;
-            height: 52px;
-            border-radius: 14px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            margin-bottom: 20px;
-        }
-
-        .icon-blue   { background: #DBEAFE; }
-        .icon-green  { background: #D1FAE5; }
-        .icon-amber  { background: #FEF3C7; }
-        .icon-purple { background: #EDE9FE; }
-        .icon-red    { background: #FEE2E2; }
-        .icon-teal   { background: #CCFBF1; }
-
-        .feature-card h3 {
-            font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 8px;
-            letter-spacing: -0.3px;
-        }
-
-        .feature-card p {
-            font-size: 15px;
-            color: var(--text-muted);
-            line-height: 1.6;
-        }
-
-        /* ── STATS ── */
-        .stats {
-            background: linear-gradient(135deg, #0F172A, #1E3A8A);
-            padding: 80px 40px;
-        }
-
-        .stats-inner {
-            max-width: 900px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 48px;
-            text-align: center;
-        }
-
-        .stat-num {
-            font-size: 52px;
-            font-weight: 900;
-            color: var(--white);
-            letter-spacing: -2px;
-            line-height: 1;
-        }
-
-        .stat-num span { color: var(--accent); }
-
-        .stat-label {
-            margin-top: 8px;
-            font-size: 15px;
-            color: rgba(255,255,255,0.6);
-        }
-
-        /* ── PREMIUM ── */
-        .premium { background: var(--surface); }
-
-        .premium-inner {
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .premium-header { margin-bottom: 56px; }
-
-        .plans {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-
-        .plan {
-            background: var(--white);
-            border-radius: var(--radius);
-            padding: 36px;
-            border: 2px solid transparent;
-        }
-
-        .plan.featured {
-            border-color: var(--blue);
-            background: linear-gradient(180deg, #EFF6FF 0%, var(--white) 100%);
-            position: relative;
-        }
-
-        .plan-badge {
-            position: absolute;
-            top: -14px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--blue);
-            color: var(--white);
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 16px;
-            border-radius: 50px;
-            white-space: nowrap;
-        }
-
-        .plan-name {
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-muted);
-            margin-bottom: 8px;
-        }
-
-        .plan.featured .plan-name { color: var(--blue); }
-
-        .plan-price {
-            font-size: 40px;
-            font-weight: 900;
-            letter-spacing: -1.5px;
-            margin-bottom: 4px;
-        }
-
-        .plan-price-sub {
-            font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 28px;
-        }
-
-        .plan-features { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-
-        .plan-features li {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-size: 15px;
-        }
-
-        .check {
-            width: 20px;
-            height: 20px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            font-size: 11px;
-        }
-
-        .check.yes { background: #D1FAE5; color: #059669; }
-        .check.no  { background: #F1F5F9; color: #94A3B8; }
-
-        .plan-cta {
-            display: block;
-            text-align: center;
-            margin-top: 32px;
-            padding: 14px;
-            border-radius: 12px;
-            font-weight: 700;
-            font-size: 15px;
-            text-decoration: none;
-            transition: all 0.2s;
-        }
-
-        .plan-cta.secondary {
-            background: var(--surface);
-            color: var(--text);
-        }
-
-        .plan-cta.secondary:hover { background: #E2E8F0; }
-
-        .plan-cta.primary {
-            background: var(--blue);
-            color: var(--white);
-        }
-
-        .plan-cta.primary:hover { background: var(--blue-dark); }
-
-        /* ── DOWNLOAD CTA ── */
-        .download {
-            background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%);
-            text-align: center;
-            padding: 100px 40px;
-        }
-
-        .download h2 {
-            font-size: clamp(32px, 4vw, 52px);
-            font-weight: 900;
-            color: var(--white);
-            letter-spacing: -1.5px;
-            margin-bottom: 16px;
-        }
-
-        .download p {
-            font-size: 18px;
-            color: rgba(255,255,255,0.65);
-            margin-bottom: 48px;
-        }
-
-        .download .store-buttons { justify-content: center; }
-
-        .download .store-btn {
-            background: rgba(255,255,255,0.1);
-            color: var(--white);
-            border: 1px solid rgba(255,255,255,0.2);
-        }
-
-        .download .store-btn:hover {
-            background: rgba(255,255,255,0.18);
-        }
-
-        .download .store-btn .store-btn-sub small { color: rgba(255,255,255,0.5); }
-
-        /* ── FOOTER ── */
-        footer {
-            background: #0F172A;
-            padding: 48px 40px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            border-top: 1px solid rgba(255,255,255,0.06);
-        }
-
-        .footer-logo {
-            font-size: 20px;
-            font-weight: 800;
-            color: var(--white);
-        }
-
-        .footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 24px;
-            list-style: none;
-        }
-
-        .footer-links a {
-            text-decoration: none;
-            font-size: 14px;
-            color: rgba(255,255,255,0.45);
-            transition: color 0.2s;
-        }
-
-        .footer-links a:hover { color: rgba(255,255,255,0.9); }
-
-        .footer-copy {
-            font-size: 13px;
-            color: rgba(255,255,255,0.3);
-            width: 100%;
-            text-align: center;
-            margin-top: 8px;
-        }
-
-        /* ── RESPONSIVE ── */
-        @media (max-width: 900px) {
-            nav { padding: 14px 20px; }
-            .nav-links { display: none; }
-            .hero { flex-direction: column; padding: 100px 24px 60px; text-align: center; }
-            .store-buttons { justify-content: center; }
-            .hero-visual { display: flex; justify-content: center; }
-            .phone { width: 220px; height: 440px; }
-            section { padding: 72px 24px; }
-            .stats { padding: 64px 24px; }
-            .plans { grid-template-columns: 1fr; }
-            footer { padding: 40px 24px; flex-direction: column; align-items: flex-start; }
-        }
-
-        @media (max-width: 480px) {
-            .hero { padding: 88px 20px 48px; }
-            .features-grid { grid-template-columns: 1fr; }
-            .stats-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
-            .download { padding: 72px 20px; }
-            .store-buttons { flex-direction: column; align-items: center; }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .store { transition: none; }
         }
     </style>
 </head>
 <body>
 
-<!-- NAV -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+    <symbol id="apple" viewBox="0 0 24 24">
+        <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 24 24">
+        <path d="M3.6 1.8 13.7 12 3.6 22.2c-.4-.2-.6-.6-.6-1.2V3c0-.6.2-1 .6-1.2zM15 13.3l2.6 2.6-11.8 6.7 9.2-9.3zm0-2.6L5.8 1.4l11.8 6.7-2.6 2.6zm3.9-1.9 2.5 1.4c1.2.7 1.2 2.9 0 3.6l-2.5 1.4L16 12l2.9-3.2z"/>
+    </symbol>
+</svg>
+
 <nav>
-    <div class="nav-logo">Flatty</div>
-    <ul class="nav-links">
-        <li><a href="#features">Возможности</a></li>
-        <li><a href="#premium">Premium</a></li>
-        <li><a href="#download" class="nav-cta">Скачать</a></li>
-    </ul>
+    <div class="wrap">
+        <a class="logo" href="#top"><img src="icon.png" alt="" width="34" height="34">Flatty</a>
+        <ul class="links">
+            <li><a href="#features">Возможности</a></li>
+            <li><a href="#premium">Premium</a></li>
+            <li><a href="#download" class="cta">Скачать</a></li>
+        </ul>
+    </div>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-    <div class="hero-text">
-        <div class="hero-badge">
-            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            Беларусь &amp; Польша
-        </div>
-        <h1>Найди своё<br><span>идеальное жильё</span></h1>
-        <p>Тысячи актуальных объявлений об аренде квартир в одном приложении. Фильтры, карта, избранное — всё что нужно для поиска.</p>
-        <div class="store-buttons">
-            <a href="#download" class="store-btn">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                </svg>
-                <div class="store-btn-sub">
-                    <small>Загрузить в</small>
-                    App Store
-                </div>
-            </a>
-            <a href="#download" class="store-btn">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M3.18 23.76a2 2 0 0 0 2.73.75l9.13-5.27-2.52-2.52-9.34 7.04zM20.8 10.34L17.24 8.3l-2.79 2.79 2.79 2.79 3.6-2.01a1.59 1.59 0 0 0 0-2.8l-.04.03v-.76zM3.18.24A1.6 1.6 0 0 0 2.5 1.6v20.8c0 .55.28 1.02.68 1.29l.1.07 11.65-11.65v-.27L3.18.24zm9.95 11.18L3.18 23.76l.01-.01 9.34-7.04.6.73z"/>
-                </svg>
-                <div class="store-btn-sub">
-                    <small>Доступно в</small>
-                    Google Play
-                </div>
-            </a>
-        </div>
-    </div>
-
-    <div class="hero-visual">
-        <div class="phone">
-            <div class="phone-screen">
-                <div class="phone-statusbar">
-                    <span>9:41</span>
-                    <span>●●●</span>
-                </div>
-                <div class="phone-header">
-                    <div class="phone-search">
-                        <span class="phone-search-icon">🔍</span>
-                        <span class="phone-search-text">Минск, 2-комн., до $500</span>
-                    </div>
-                </div>
-                <div class="phone-cards">
-                    <div class="phone-card">
-                        <div class="phone-card-img c1"></div>
-                        <div class="phone-card-body">
-                            <div class="phone-card-price">$380 / мес.</div>
-                            <div class="phone-card-title">2-комн., Центр, ул. Ленина</div>
-                            <div class="phone-card-sub">52 м² · 3/9 эт. · Мебель</div>
-                        </div>
-                    </div>
-                    <div class="phone-card">
-                        <div class="phone-card-img c2"></div>
-                        <div class="phone-card-body">
-                            <div class="phone-card-price">$290 / мес.</div>
-                            <div class="phone-card-title">1-комн., Серебрянка</div>
-                            <div class="phone-card-sub">38 м² · 5/12 эт. · Новый ремонт</div>
-                        </div>
-                    </div>
-                    <div class="phone-card">
-                        <div class="phone-card-img c3"></div>
-                        <div class="phone-card-body">
-                            <div class="phone-card-price">$450 / мес.</div>
-                            <div class="phone-card-title">3-комн., Уручье, новостройка</div>
-                            <div class="phone-card-sub">74 м² · 7/16 эт.</div>
-                        </div>
-                    </div>
-                    <div class="phone-card">
-                        <div class="phone-card-img c4"></div>
-                        <div class="phone-card-body">
-                            <div class="phone-card-price">$320 / мес.</div>
-                            <div class="phone-card-title">1-комн., Малиновка</div>
-                            <div class="phone-card-sub">35 м² · 2/5 эт.</div>
-                        </div>
-                    </div>
-                </div>
-                <div class="phone-tabbar">
-                    <div class="phone-tab active-tab">
-                        <div class="phone-tab-dot active"></div>
-                        <span class="phone-tab-label">Лента</span>
-                    </div>
-                    <div class="phone-tab">
-                        <div class="phone-tab-dot inactive"></div>
-                        <span class="phone-tab-label">Карта</span>
-                    </div>
-                    <div class="phone-tab">
-                        <div class="phone-tab-dot inactive"></div>
-                        <span class="phone-tab-label">Избранное</span>
-                    </div>
-                    <div class="phone-tab">
-                        <div class="phone-tab-dot inactive"></div>
-                        <span class="phone-tab-label">Настройки</span>
-                    </div>
-                </div>
+<header class="hero" id="top">
+    <div class="wrap">
+        <div>
+            <h1>Квартиры без агентов<span>все площадки в одной ленте</span></h1>
+            <p class="lead">Flatty собирает объявления с крупных сайтов и отсеивает агентов, чьи номера уже засветились. Аренда и продажа в Беларуси, аренда в Польше.</p>
+            <div class="stores">
+                <a class="store" href="https://apps.apple.com/app/id1467740493">
+                    <svg fill="currentColor" aria-hidden="true"><use href="#apple"/></svg>
+                    <span><small>Загрузить в</small>App Store</span>
+                </a>
+                <a class="store" href="https://play.google.com/store/apps/details?id=com.kadilo.inc.flatty">
+                    <svg fill="currentColor" aria-hidden="true"><use href="#play"/></svg>
+                    <span><small>Доступно в</small>Google Play</span>
+                </a>
             </div>
         </div>
+        <img class="shot" src="img/feed.webp" width="640" height="1332" alt="Лента объявлений во Flatty: фото квартиры, цена, адрес и время до работы">
     </div>
-</section>
+</header>
 
-<!-- STATS -->
-<div class="stats">
-    <div class="stats-inner">
+<div class="cities">
+    <div class="wrap">
         <div>
-            <div class="stat-num">10<span>K+</span></div>
-            <div class="stat-label">объявлений в базе</div>
+            <h2>Беларусь <em>аренда и продажа</em></h2>
+            <p>Минск, Брест, Витебск, Гомель, Гродно, Могилёв</p>
         </div>
         <div>
-            <div class="stat-num">2<span></span></div>
-            <div class="stat-label">страны — BY и PL</div>
-        </div>
-        <div>
-            <div class="stat-num">iOS <span>&</span> Android</div>
-            <div class="stat-label">доступно на обеих платформах</div>
-        </div>
-        <div>
-            <div class="stat-num">0<span>₽</span></div>
-            <div class="stat-label">базовая версия бесплатно</div>
+            <h2>Польша <em>аренда</em></h2>
+            <p>Варшава, Краков, Вроцлав, Познань, Труймясто, Лодзь, Катовице, Люблин, Щецин, Быдгощ</p>
         </div>
     </div>
 </div>
 
-<!-- FEATURES -->
-<section class="features" id="features">
-    <div class="features-header">
-        <span class="section-label">Возможности</span>
-        <h2 class="section-title">Всё для поиска квартиры</h2>
-        <p class="section-sub">Flatty объединяет объявления из разных источников и даёт удобные инструменты для их изучения.</p>
-    </div>
-    <div class="features-grid">
-        <div class="feature-card">
-            <div class="feature-icon icon-blue">🔍</div>
-            <h3>Умный поиск и фильтры</h3>
-            <p>Фильтруй по цене, количеству комнат, площади, этажу, ремонту и десяткам других параметров. Сохраняй поисковые запросы.</p>
+<main id="features">
+    <section class="feature">
+        <div class="wrap">
+            <div>
+                <h2>Хватит листать пять сайтов</h2>
+                <p class="sub">всё в одном месте</p>
+                <p class="text">Объявления с крупных площадок и частные объявления собраны в одну ленту, свежие сверху. А на доске можно написать самому: сдаёшь комнату, ищешь жильё или соседей — это бесплатно.</p>
+                <ul>
+                    <li>Цена, площадь, адрес и метро видны сразу на карточке</li>
+                    <li>Дубли от одного автора можно скрыть</li>
+                    <li>Время от квартиры до твоей работы</li>
+                    <li>Избранное и заметки, чтобы не запутаться после просмотров</li>
+                </ul>
+            </div>
+            <img class="shot" src="img/board.webp" width="592" height="1235" loading="lazy" alt="Доска объявлений: люди ищут комнату и квартиру">
         </div>
-        <div class="feature-card">
-            <div class="feature-icon icon-teal">🗺️</div>
-            <h3>Карта объявлений</h3>
-            <p>Смотри где именно находится жильё на интерактивной карте. Оценивай расположение относительно работы, метро и инфраструктуры.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon icon-red">❤️</div>
-            <h3>Избранное</h3>
-            <p>Сохраняй понравившиеся квартиры в избранное и возвращайся к ним в любое время. Ничего не потеряется.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon icon-amber">🔔</div>
-            <h3>Push-уведомления</h3>
-            <p>Получай уведомления о новых объявлениях по твоим критериям первым. Лучшие варианты уходят быстро.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon icon-purple">📝</div>
-            <h3>Заметки к объявлениям</h3>
-            <p>Добавляй собственные комментарии к любому объявлению — запиши впечатления после просмотра или важные детали.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon icon-green">⚡️</div>
-            <h3>Быстрая загрузка</h3>
-            <p>Приложение оптимизировано для скорости. Лента грузится мгновенно, даже при нестабильном интернете.</p>
-        </div>
-    </div>
-</section>
+    </section>
 
-<!-- PREMIUM -->
-<section class="premium" id="premium">
-    <div class="premium-inner">
-        <div class="premium-header">
-            <span class="section-label">Тарифы</span>
-            <h2 class="section-title">Бесплатно или Premium</h2>
-            <p class="section-sub">Базовая версия полностью бесплатна. Premium открывает дополнительные возможности.</p>
+    <section class="feature">
+        <div class="wrap">
+            <div>
+                <span class="tag">Premium</span>
+                <h2>Мгновенные уведомления</h2>
+                <p class="sub">узнаёшь первым, пока не разобрали</p>
+                <p class="text">Появилась квартира под твой фильтр или сохранённый поиск — телефон сразу об этом скажет. Хорошие варианты уходят за часы.</p>
+            </div>
+            <img class="shot" src="img/push.webp" width="640" height="1319" loading="lazy" alt="Уведомления Flatty о новых квартирах на экране блокировки">
         </div>
+    </section>
+
+    <section class="feature">
+        <div class="wrap">
+            <div>
+                <span class="tag">Premium</span>
+                <h2>Нарисуй свой район</h2>
+                <p class="sub">ищи там, где хочешь жить</p>
+                <p class="text">Обведи пальцем нужный участок на карте, и останутся только квартиры внутри него. Рядом с парком, работой или родителями — решаешь ты.</p>
+            </div>
+            <img class="shot" src="img/map.webp" width="640" height="1332" loading="lazy" alt="Карта с обведённым районом и квартирами внутри него">
+        </div>
+    </section>
+
+    <section class="feature">
+        <div class="wrap">
+            <div>
+                <h2>Тонкие фильтры</h2>
+                <p class="sub">отсеешь лишнее за секунду</p>
+                <p class="text">Цена, комнаты и площадь — бесплатно. С Premium добавляются метро, район, улица и дом и другие тонкие настройки.</p>
+                <ul>
+                    <li>Скрывай объявления без фото</li>
+                    <li>Убирай то, что сдают не тебе: «только для девушки», «только для семьи»</li>
+                    <li>Сохраняй поиски и переключайся между ними</li>
+                </ul>
+            </div>
+            <img class="shot" src="img/filters.webp" width="640" height="1332" loading="lazy" alt="Настройки фильтров во Flatty">
+        </div>
+    </section>
+
+    <section class="feature">
+        <div class="wrap">
+            <div>
+                <span class="tag">Premium</span>
+                <h2>Узнай, дорого ли</h2>
+                <p class="sub">цена против медианы района</p>
+                <p class="text">Flatty сравнивает цену с другими квартирами в том же районе и показывает, насколько она выше или ниже. Видно, где переплата, а где стоит звонить прямо сейчас.</p>
+                <p class="note" style="text-align:left">В Польше сравнение пока работает только в Варшаве.</p>
+            </div>
+            <img class="shot flat-card" src="img/price.webp" width="640" height="416" loading="lazy" alt="Квартира на 26% дешевле медианы района">
+        </div>
+    </section>
+
+    <section class="feature">
+        <div class="wrap">
+            <div>
+                <h2>Зови друга</h2>
+                <p class="sub">Premium получите оба</p>
+                <ul>
+                    <li>Друг входит через Google или Apple, вводит твой код в первую неделю и сразу получает 3 дня Premium</li>
+                    <li>Если он останется во Flatty ещё неделю, тебе придёт +7 дней</li>
+                    <li>До 10 друзей — это 70 дней Premium бесплатно</li>
+                </ul>
+            </div>
+            <img class="shot flat-card" src="img/invite.webp" width="640" height="865" loading="lazy" alt="Экран приглашения друга с личным кодом">
+        </div>
+    </section>
+</main>
+
+<section class="plans-section" id="premium">
+    <div class="wrap">
+        <h2 class="title">Бесплатно или Premium</h2>
+        <p class="title-sub">Искать можно бесплатно. Premium нужен, когда важно успеть раньше других.</p>
         <div class="plans">
             <div class="plan">
-                <div class="plan-name">Бесплатно</div>
-                <div class="plan-price">$0</div>
-                <div class="plan-price-sub">навсегда бесплатно</div>
-                <ul class="plan-features">
-                    <li><div class="check yes">✓</div> Ограниченная лента объявлений</li>
-                    <li><div class="check yes">✓</div> Карта</li>
-                    <li><div class="check yes">✓</div> Избранное</li>                   
-                    <li><div class="check yes">✓</div> Заметки к объявлениям</li>
+                <h3>Бесплатно</h3>
+                <ul>
+                    <li>Лента и карта, новые объявления — через 3 часа</li>
+                    <li>Фильтр по цене, комнатам и площади</li>
+                    <li>Избранное и заметки</li>
+                    <li>Доска объявлений</li>
                 </ul>
-                <a href="#download" class="plan-cta secondary">Скачать бесплатно</a>
             </div>
-            <div class="plan featured">
-                <div class="plan-badge">Рекомендуем</div>
-                <div class="plan-name">Premium</div>
-                <div class="plan-price">от $1.99</div>
-                <div class="plan-price-sub">в неделю, отмена в любой момент</div>
-                <ul class="plan-features">
-                    <li><div class="check yes">✓</div> Полная лента объявлений</li>
-                    <li><div class="check yes">✓</div> Карта</li>
-                    <li><div class="check yes">✓</div> Избранное</li>
-                    <li><div class="check yes">✓</div> Push-уведомления</li>
-                    <li><div class="check yes">✓</div> Заметки к объявлениям</li>
+            <div class="plan premium">
+                <h3>Premium</h3>
+                <ul>
+                    <li>Новые объявления на 3 часа раньше</li>
+                    <li>Мгновенные уведомления</li>
+                    <li>Все квартиры на карте, без замков</li>
+                    <li>Метро, район, участок карты и другие фильтры</li>
+                    <li>Сравнение цены с районом</li>
                 </ul>
-                <a href="#download" class="plan-cta primary">Попробовать Premium</a>
             </div>
+        </div>
+        <p class="note">Цену и условия пробного периода покажет приложение. Подписку можно отменить в любой момент в App Store или Google Play.</p>
+    </div>
+</section>
+
+<section class="download" id="download">
+    <div class="wrap">
+        <h2 class="title">Скачай Flatty</h2>
+        <p>Бесплатно и без обязательной регистрации.</p>
+        <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id1467740493">
+                <svg fill="currentColor" aria-hidden="true"><use href="#apple"/></svg>
+                <span><small>Загрузить в</small>App Store</span>
+            </a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.kadilo.inc.flatty">
+                <svg fill="currentColor" aria-hidden="true"><use href="#play"/></svg>
+                <span><small>Доступно в</small>Google Play</span>
+            </a>
         </div>
     </div>
 </section>
 
-<!-- DOWNLOAD CTA -->
-<section class="download" id="download">
-    <h2>Скачай Flatty прямо сейчас</h2>
-    <p>Бесплатно. Без регистрации. Начни искать квартиру за минуту.</p>
-    <div class="store-buttons">
-        <a href="https://apps.apple.com/ru/app/id1467740493" class="store-btn">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-            </svg>
-            <div class="store-btn-sub">
-                <small>Загрузить в</small>
-                App Store
-            </div>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=com.kadilo.inc.flatty" class="store-btn">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-                <path d="M3.18 23.76a2 2 0 0 0 2.73.75l9.13-5.27-2.52-2.52-9.34 7.04zM20.8 10.34L17.24 8.3l-2.79 2.79 2.79 2.79 3.6-2.01a1.59 1.59 0 0 0 0-2.8l-.04.03v-.76zM3.18.24A1.6 1.6 0 0 0 2.5 1.6v20.8c0 .55.28 1.02.68 1.29l.1.07 11.65-11.65v-.27L3.18.24zm9.95 11.18L3.18 23.76l.01-.01 9.34-7.04.6.73z"/>
-            </svg>
-            <div class="store-btn-sub">
-                <small>Доступно в</small>
-                Google Play
-            </div>
-        </a>
-    </div>
-</section>
-
-<!-- FOOTER -->
 <footer>
-    <div class="footer-logo">Flatty</div>
-    <ul class="footer-links">
-        <li><a href="#features">Возможности</a></li>
-        <li><a href="#premium">Premium</a></li>
-        <li><a href="/privacy_policy">Политика конфиденциальности</a></li>
-        <li><a href="/terms_of_use">Условия использования</a></li>
-        <li><a href="mailto:flattyby@gmail.com">flattyby@gmail.com</a></li>
-        <li><a href="https://vk.com/flatsdealer" target="_blank">ВКонтакте</a></li>
-    </ul>
-    <div class="footer-copy">© 2025 Artsiom Korda. Все права защищены.</div>
+    <div class="wrap">
+        <span>© 2026 Artsiom Korda</span>
+        <ul>
+            <li><a href="/privacy_policy">Политика конфиденциальности</a></li>
+            <li><a href="/terms_of_use">Условия использования</a></li>
+            <li><a href="/delete_account">Удаление аккаунта</a></li>
+            <li><a href="mailto:flattyby@gmail.com">flattyby@gmail.com</a></li>
+            <li><a href="https://vk.com/flatsdealer" target="_blank" rel="noopener">ВКонтакте</a></li>
+        </ul>
+    </div>
 </footer>
 
 </body>
